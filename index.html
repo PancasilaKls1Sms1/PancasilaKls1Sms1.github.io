@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacthPKnSmster1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #fefce8; /* Light yellow background */
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+            color: #111827;
+            margin: 0;
+        }
+        
+        /* Background Animated Circles (No crosses) */
+        .bg-circles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .circle:nth-child(1) { width: 150px; height: 150px; left: 10%; top: 20%; animation-duration: 20s; background: rgba(253, 224, 71, 0.4); } /* yellow-300 */
+        .circle:nth-child(2) { width: 300px; height: 300px; right: 5%; top: 10%; animation-duration: 25s; background: rgba(251, 191, 36, 0.3); } /* amber-400 */
+        .circle:nth-child(3) { width: 100px; height: 100px; left: 20%; bottom: 15%; animation-duration: 18s; background: rgba(17, 24, 39, 0.05); } /* dark gray */
+        .circle:nth-child(4) { width: 200px; height: 200px; right: 20%; bottom: 10%; animation-duration: 22s; background: rgba(253, 230, 138, 0.5); } /* amber-200 */
+        .circle:nth-child(5) { width: 80px; height: 80px; left: 50%; top: 50%; animation-duration: 12s; background: rgba(250, 204, 21, 0.4); } /* yellow-400 */
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        /* Premium Neo-Brutalism Educational UI */
+        .card-main {
+            border: 4px solid #111827;
+            box-shadow: 8px 8px 0px #111827;
+            border-radius: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card-main:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 12px 12px 0px #111827;
+        }
+
+        .card-content {
+            border: 4px solid #111827;
+            box-shadow: 6px 6px 0px #111827;
+            border-radius: 1rem;
+            background: white;
+        }
+
+        .btn-action {
+            border: 3px solid #111827;
+            box-shadow: 4px 4px 0px #111827;
+            transition: all 0.15s ease-in-out;
+            cursor: pointer;
+            font-weight: 800;
+        }
+        
+        .btn-action:active:not(:disabled) {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px #111827;
+        }
+        
+        .btn-action:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            box-shadow: 0px 0px 0px #111827;
+            transform: translate(4px, 4px);
+        }
+
+        /* Custom radio button */
+        input[type="radio"] {
+            appearance: none;
+            width: 1.75rem;
+            height: 1.75rem;
+            border: 3px solid #111827;
+            border-radius: 50%;
+            outline: none;
+            cursor: pointer;
+            position: relative;
+            vertical-align: middle;
+            margin-right: 0.75rem;
+            transition: all 0.2s;
+            background-color: white;
+        }
+        input[type="radio"]:checked {
+            background-color: #eab308; /* yellow-500 */
+            border-color: #111827;
+        }
+        input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+            background-color: #111827;
+        }
+
+        .section-animate {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Wrapper */
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 88px); /* minus header height */
+            width: 100%;
+            align-items: center;
+        }
+        .content-wrap {
+            flex: 1;
+            width: 100%;
+            max-width: 64rem; /* max-w-4xl */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Bee Animation */
+        .flying-bee {
+            animation: hoverBee 3s ease-in-out infinite;
+        }
+        @keyframes hoverBee {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(5deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-900">
+
+    <!-- Animated Background Circles -->
+    <div class="bg-circles">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <!-- PROFFESIONAL WEB HEADER -->
+    <header class="w-full bg-yellow-400 border-b-4 border-gray-900 shadow-[0_4px_0px_#111827] px-4 md:px-12 py-3 flex flex-col md:flex-row justify-between items-center sticky top-0 z-50 section-animate">
+        
+        <!-- Kiri: Logo & Nama Aplikasi -->
+        <div class="flex items-center cursor-pointer w-full justify-center md:w-auto md:justify-start" onclick="navigasiGlobal('home')">
+            <div class="flying-bee mr-2 md:mr-3 transform scale-75 md:scale-100">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Wings -->
+                    <path d="M12 9C12 9 9 3 15 3C21 3 18 9 18 9" fill="#F3F4F6" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 9C12 9 15 3 9 3C3 3 6 9 6 9" fill="#F3F4F6" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Body (Yellow & Black stripes) -->
+                    <rect x="7" y="9" width="10" height="12" rx="5" fill="#FBBF24" stroke="#111827" stroke-width="2"/>
+                    <path d="M7 13H17" stroke="#111827" stroke-width="3"/>
+                    <path d="M7 17H17" stroke="#111827" stroke-width="3"/>
+                    <!-- Stinger -->
+                    <path d="M12 21L12 23" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Eyes -->
+                    <circle cx="10" cy="11" r="1" fill="#111827"/>
+                    <circle cx="14" cy="11" r="1" fill="#111827"/>
+                    <!-- Antennas -->
+                    <path d="M9 9L8 6" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M15 9L16 6" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-black text-gray-900 tracking-tight text-center">MacthPKnSmster1</h1>
+        </div>
+
+        <!-- Kanan: Menu Navigasi -->
+        <nav class="flex flex-wrap justify-center items-center gap-1 sm:gap-2 md:gap-6 mt-3 md:mt-0 w-full md:w-auto">
+            <button onclick="navigasiGlobal('home')" class="text-xs sm:text-sm md:text-lg font-black text-gray-800 hover:text-gray-900 hover:bg-white px-3 sm:px-4 py-2 border-2 border-transparent hover:border-gray-900 rounded-xl transition-all shadow-none hover:shadow-[2px_2px_0px_#111827]">
+                Beranda
+            </button>
+            <button onclick="navigasiGlobal('materi')" class="text-xs sm:text-sm md:text-lg font-black text-gray-800 hover:text-gray-900 hover:bg-white px-3 sm:px-4 py-2 border-2 border-transparent hover:border-gray-900 rounded-xl transition-all shadow-none hover:shadow-[2px_2px_0px_#111827]">
+                Materi
+            </button>
+            <button onclick="navigasiGlobal('kuis-pilih-bab')" class="text-xs sm:text-sm md:text-lg font-black text-gray-800 hover:text-gray-900 hover:bg-white px-3 sm:px-4 py-2 border-2 border-transparent hover:border-gray-900 rounded-xl transition-all shadow-none hover:shadow-[2px_2px_0px_#111827]">
+                Kuis
+            </button>
+        </nav>
+    </header>
+
+    <div class="page-wrapper py-6 md:py-10 px-4">
+        <div class="content-wrap">
+
+            <!-- HOME / DASHBOARD SECTION -->
+            <div id="section-home" class="w-full grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-10 section-animate block">
+                
+                <!-- Welcome Banner -->
+                <div class="col-span-1 md:col-span-2 bg-white p-5 md:p-8 rounded-2xl border-4 border-gray-900 shadow-[4px_4px_0px_#111827] md:shadow-[6px_6px_0px_#111827] flex flex-col md:flex-row items-center gap-4 md:gap-6 text-center md:text-left">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-yellow-400 rounded-full flex items-center justify-center border-4 border-gray-900 flex-shrink-0 hover:-rotate-12 transition-transform cursor-pointer">
+                        <span class="text-3xl md:text-4xl">👋</span>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-gray-900 mb-2">Selamat Datang, Teman-Teman! 🐝</h2>
+                        <p class="text-base md:text-lg text-gray-700 font-bold leading-relaxed">Ayo belajar Pendidikan Pancasila dengan cara yang menyenangkan! Silakan pilih menu di bawah ini untuk membaca rangkuman materi atau menguji kemampuanmu lewat kuis interaktif yang seru.</p>
+                    </div>
+                </div>
+
+                <!-- Menu Materi (Biru Terang) -->
+                <div onclick="navigateTo('materi')" class="card-main cursor-pointer bg-sky-300 group flex flex-col h-full">
+                    <div class="h-32 md:h-40 bg-sky-400 border-b-4 border-gray-900 flex items-center justify-center relative overflow-hidden">
+                        <svg class="w-20 h-20 md:w-24 md:h-24 text-gray-900 transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <div class="p-6 md:p-8 flex-grow flex flex-col justify-center">
+                        <h3 class="text-2xl md:text-3xl font-black text-gray-900 mb-2">Buku Materi</h3>
+                        <p class="text-base md:text-lg text-gray-900 font-bold">Pelajari materi seru tentang diriku, teman, dan aturan di rumah!</p>
+                    </div>
+                    <div class="p-4 bg-sky-200 border-t-4 border-gray-900 flex justify-end items-center">
+                        <span class="text-gray-900 font-black text-base md:text-lg mr-2 group-hover:mr-0 transition-all">Mulai Membaca</span>
+                        <svg class="w-5 h-5 md:w-6 md:h-6 text-gray-900 opacity-0 group-hover:opacity-100 transform -translate-x-4 group-hover:translate-x-0 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </div>
+
+                <!-- Menu Kuis (Merah Muda Cerah) -->
+                <div onclick="navigateTo('kuis-pilih-bab')" class="card-main cursor-pointer bg-rose-400 group flex flex-col h-full">
+                    <div class="h-32 md:h-40 bg-rose-500 border-b-4 border-gray-900 flex items-center justify-center relative overflow-hidden">
+                        <svg class="w-20 h-20 md:w-24 md:h-24 text-gray-900 transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                    </div>
+                    <div class="p-6 md:p-8 flex-grow flex flex-col justify-center">
+                        <h3 class="text-2xl md:text-3xl font-black text-gray-900 mb-2">Mulai Kuis</h3>
+                        <p class="text-base md:text-lg text-gray-900 font-bold">Uji pemahamanmu dan raih nilai terbaik di sini!</p>
+                    </div>
+                    <div class="p-4 bg-rose-300 border-t-4 border-gray-900 flex justify-end items-center">
+                        <span class="text-gray-900 font-black text-base md:text-lg mr-2 group-hover:mr-0 transition-all">Kerjakan Kuis</span>
+                        <svg class="w-5 h-5 md:w-6 md:h-6 text-gray-900 opacity-0 group-hover:opacity-100 transform -translate-x-4 group-hover:translate-x-0 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Main Container Content -->
+            <div id="main-container" class="w-full section-animate hidden">
+                
+                <!-- MATERI SECTION -->
+                <div id="section-materi" class="hidden">
+                    <div class="card-content p-5 md:p-10">
+                        <h3 class="text-2xl sm:text-3xl md:text-4xl font-black text-center text-gray-900 mb-6 md:mb-8 pb-4 border-b-4 border-gray-900">Buku Pintar Pancasila</h3>
+                        
+                        <!-- Bab 1 -->
+                        <div class="mb-8 md:mb-10">
+                            <div class="bg-yellow-400 p-3 md:p-4 rounded-xl mb-4 md:mb-6 border-4 border-gray-900 shadow-[4px_4px_0px_#111827]">
+                                <h4 class="text-xl md:text-2xl font-black text-gray-900">Bab 1: Aku dan Teman-Temanku</h4>
+                            </div>
+                            <div class="space-y-4 md:space-y-6 pl-0 md:pl-4">
+                                <div class="bg-white p-4 md:p-5 rounded-xl border-4 border-gray-900 shadow-[4px_4px_0px_#111827]">
+                                    <h5 class="text-lg md:text-xl font-black text-yellow-600 mb-2">A. Aku Mengenal Diriku</h5>
+                                    <p class="text-base md:text-lg font-bold text-gray-700">Setiap orang memiliki nama. Nama berguna agar kita saling mengenal. Saat berkenalan, kita harus tersenyum dan menyebutkan nama dengan suara yang jelas.</p>
+                                </div>
+                                <div class="bg-white p-5 rounded-xl border-4 border-gray-900 shadow-[4px_4px_0px_#111827]">
+                                    <h5 class="text-xl font-black text-yellow-600 mb-2">B. Aku Mengenal Teman-Temanku</h5>
+                                    <p class="text-lg font-bold text-gray-700">Di sekolah kita punya banyak teman baru. Teman membuat kita senang dan tidak kesepian. Kita harus bersikap ramah, baik, dan tidak boleh nakal kepada teman.</p>
+                                </div>
+                                <div class="bg-white p-5 rounded-xl border-4 border-gray-900 shadow-[4px_4px_0px_#111827]">
+                                    <h5 class="text-xl font-black text-yellow-600 mb-2">C. Aku Mengenal Aturan Main Bersama Teman</h5>
+                                    <p class="text-lg font-bold text-gray-700">Saat bermain bersama, ada aturannya! Kita harus saling berbagi mainan, bergantian (antre), dan tidak boleh curang. Kalau teman jatuh, kita harus menolongnya.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bab 2 -->
+                        <div class="mb-8">
+                            <div class="bg-amber-400 p-4 rounded-xl mb-6 border-4 border-gray-900 shadow-[4px_4px_0px_#111827]">
+                                <h4 class="text-2xl font-black text-gray-900">Bab 2: Aku Patuh Pada Aturan</h4>
+                            </div>
+                            <div class="space-y-6 pl-2 md:pl-4">
+                                <div class="bg-white p-5 rounded-xl border-4 border-gray-900 shadow-[4px_4px_0px_#111827]">
+                                    <h5 class="text-xl font-black text-amber-600 mb-2">A. Aturan dalam Keluargaku</h5>
+                                    <p class="text-lg font-bold text-gray-700">Di rumah ada aturan yang dibuat oleh orang tua. Contohnya: bangun pagi, rajin belajar, dan selalu berpamitan dengan mencium tangan sebelum pergi ke sekolah.</p>
+                                </div>
+                                <div class="bg-white p-5 rounded-xl border-4 border-gray-900 shadow-[4px_4px_0px_#111827]">
+                                    <h5 class="text-xl font-black text-amber-600 mb-2">B. Aku Mematuhi Aturan di Rumah</h5>
+                                    <p class="text-lg font-bold text-gray-700">Semua anggota keluarga harus patuh aturan agar rumah terasa nyaman. Contohnya merapikan tempat tidur, merapikan mainan setelah dipakai, dan mencuci tangan sebelum makan.</p>
+                                </div>
+                                <div class="bg-white p-5 rounded-xl border-4 border-gray-900 shadow-[4px_4px_0px_#111827]">
+                                    <h5 class="text-xl font-black text-amber-600 mb-2">C. Aku Peduli dengan Tempat Tinggalku</h5>
+                                    <p class="text-lg font-bold text-gray-700">Rumah dan lingkungan yang bersih akan menjauhkan kita dari penyakit. Kita peduli dengan cara: membuang sampah pada tempatnya dan membantu ibu menyapu halaman.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KUIS: PILIH BAB SECTION -->
+                <div id="section-kuis-pilih-bab" class="hidden">
+                    <div class="card-content p-5 md:p-10 bg-white">
+                        <h3 class="text-2xl sm:text-3xl md:text-4xl font-black text-center text-gray-900 mb-4">Pilih Bab Kuis! 🚀</h3>
+                        <p class="text-center text-base md:text-xl mb-8 md:mb-10 text-gray-600 font-bold">Pilih materi yang ingin kamu uji kemampuannya.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-3xl mx-auto">
+                            <div onclick="pilihBab(1, 'Aku dan Teman-Temanku')" class="btn-action bg-yellow-300 p-6 md:p-8 rounded-2xl text-center hover:bg-yellow-400 cursor-pointer flex flex-col items-center justify-center">
+                                <div class="w-12 h-12 md:w-16 md:h-16 bg-gray-900 rounded-full flex items-center justify-center text-yellow-400 mb-3 md:mb-4 shadow-inner">
+                                    <span class="text-2xl md:text-3xl font-black">1</span>
+                                </div>
+                                <h4 class="text-xl md:text-2xl font-black text-gray-900 mb-1 md:mb-2">Bab 1</h4>
+                                <p class="text-sm md:text-lg text-gray-800 font-bold">Aku dan Teman-Temanku</p>
+                            </div>
+                            <div onclick="pilihBab(2, 'Aku Patuh Pada Aturan')" class="btn-action bg-amber-400 p-6 md:p-8 rounded-2xl text-center hover:bg-amber-500 cursor-pointer flex flex-col items-center justify-center">
+                                <div class="w-12 h-12 md:w-16 md:h-16 bg-gray-900 rounded-full flex items-center justify-center text-amber-400 mb-3 md:mb-4 shadow-inner">
+                                    <span class="text-2xl md:text-3xl font-black">2</span>
+                                </div>
+                                <h4 class="text-xl md:text-2xl font-black text-gray-900 mb-1 md:mb-2">Bab 2</h4>
+                                <p class="text-sm md:text-lg text-gray-800 font-bold">Aku Patuh Pada Aturan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KUIS: FORM ISI DATA SECTION -->
+                <div id="section-kuis-form" class="hidden">
+                    <button onclick="navigateTo('kuis-pilih-bab')" class="mb-4 md:mb-6 btn-action bg-yellow-400 text-gray-900 font-black py-2 sm:py-3 px-4 sm:px-6 rounded-xl flex items-center gap-2 hover:bg-yellow-300 w-max text-sm sm:text-base">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Kembali Pilih Bab
+                    </button>
+                    <div class="card-content p-5 md:p-10 bg-white">
+                        <h3 class="text-2xl sm:text-3xl font-black text-center text-gray-900 mb-4">Persiapan Kuis! 📝</h3>
+                        <div class="inline-block mx-auto mb-6 md:mb-8 bg-yellow-200 border-4 border-gray-900 py-1 px-4 md:py-2 md:px-6 rounded-xl shadow-[4px_4px_0px_#111827] flex justify-center w-max text-center">
+                            <h4 id="judul-bab-terpilih" class="text-sm md:text-xl font-black text-gray-900">Bab</h4>
+                        </div>
+                        
+                        <div class="max-w-md mx-auto space-y-4 bg-yellow-50 p-5 md:p-8 rounded-2xl border-4 border-gray-900">
+                            <div>
+                                <label class="block text-base md:text-lg font-black text-gray-900 mb-1 md:mb-2">Nama Lengkap</label>
+                                <input type="text" id="input-nama" class="w-full p-3 md:p-4 rounded-xl border-4 border-gray-900 focus:outline-none focus:bg-yellow-100 text-base md:text-lg font-bold placeholder-gray-400 transition-colors" placeholder="Contoh: Fudak Winduko">
+                            </div>
+                            <div>
+                                <label class="block text-base md:text-lg font-black text-gray-900 mb-1 md:mb-2">Asal Sekolah</label>
+                                <input type="text" id="input-sekolah" class="w-full p-3 md:p-4 rounded-xl border-4 border-gray-900 focus:outline-none focus:bg-yellow-100 text-base md:text-lg font-bold placeholder-gray-400 transition-colors" placeholder="Contoh: SDN Ngadirejo 03">
+                            </div>
+                            <div>
+                                <label class="block text-base md:text-lg font-black text-gray-900 mb-1 md:mb-2">Kelas</label>
+                                <input type="text" id="input-kelas" class="w-full p-3 md:p-4 rounded-xl border-4 border-gray-900 focus:outline-none focus:bg-yellow-100 text-base md:text-lg font-bold placeholder-gray-400 transition-colors" placeholder="Contoh: I (Satu) A">
+                            </div>
+                            <div>
+                                <label class="block text-base md:text-lg font-black text-gray-900 mb-1 md:mb-2">Banyak Soal</label>
+                                <select id="input-jumlah-soal" class="w-full p-3 md:p-4 rounded-xl border-4 border-gray-900 focus:outline-none focus:bg-yellow-100 text-base md:text-lg font-black bg-white text-gray-900 transition-colors cursor-pointer">
+                                    <option value="15">15 Soal</option>
+                                    <option value="20">20 Soal</option>
+                                    <option value="25">25 Soal</option>
+                                </select>
+                            </div>
+                            <button onclick="mulaiKuis()" class="btn-action w-full mt-4 md:mt-6 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-black py-3 md:py-4 rounded-xl text-lg md:text-2xl">
+                                Mulai Kerjakan! 🎯
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KUIS ACTIVE SECTION (SLIDE MODE) -->
+                <div id="section-kuis-active" class="hidden">
+                    <button onclick="konfirmasiKembaliKuis()" class="mb-4 md:mb-6 btn-action bg-yellow-400 text-gray-900 font-black py-2 sm:py-3 px-4 sm:px-6 rounded-xl flex items-center gap-2 hover:bg-yellow-300 w-max text-sm sm:text-base">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Batalkan Kuis
+                    </button>
+
+                    <div class="card-content p-4 md:p-8 bg-white">
+                        <!-- Info Box -->
+                        <div class="flex flex-col sm:flex-row justify-between items-center mb-6 md:mb-8 bg-yellow-100 border-4 border-gray-900 p-4 md:p-5 rounded-2xl shadow-[4px_4px_0px_#111827]">
+                            <div class="text-center sm:text-left mb-3 sm:mb-0 w-full sm:w-auto">
+                                <p class="font-extrabold text-gray-600 uppercase tracking-wide text-[10px] md:text-xs mb-1">Peserta</p>
+                                <p class="font-black text-lg md:text-xl text-gray-900 break-words" id="display-nama"></p>
+                                <p class="font-bold text-gray-700 text-xs md:text-sm mt-1" id="display-bab"></p>
+                            </div>
+                            <div class="text-center sm:text-right bg-white py-1 px-3 md:py-2 md:px-4 rounded-xl border-2 border-gray-900 w-full sm:w-auto">
+                                <p class="font-black text-xl md:text-2xl text-yellow-600" id="current-question-number">Soal 1 / 15</p>
+                            </div>
+                        </div>
+
+                        <!-- Pertanyaan Slide Container -->
+                        <div id="quiz-slide-container" class="min-h-[250px] md:min-h-[300px]">
+                            <!-- JS akan mengisi soal per slide di sini -->
+                        </div>
+
+                        <!-- Tombol Navigasi Slide -->
+                        <div class="flex flex-col sm:flex-row justify-between gap-3 md:gap-4 mt-6 md:mt-8">
+                            <button id="btn-prev" onclick="prevSoal()" class="btn-action w-full sm:w-auto bg-gray-200 hover:bg-gray-300 text-gray-900 font-black py-3 md:py-4 px-6 md:px-8 rounded-xl text-base md:text-xl">
+                                ← Sebelumnya
+                            </button>
+                            <button id="btn-next" onclick="nextSoal()" class="btn-action w-full sm:w-auto bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-black py-3 md:py-4 px-6 md:px-8 rounded-xl text-base md:text-xl">
+                                Selanjutnya →
+                            </button>
+                            <button id="btn-submit" onclick="selesaiKuis()" class="hidden btn-action w-full sm:w-auto bg-green-400 hover:bg-green-500 text-gray-900 font-black py-3 md:py-4 px-6 md:px-8 rounded-xl text-base md:text-xl">
+                                Kumpulkan ✅
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KUIS HASIL SECTION -->
+                <div id="section-kuis-hasil" class="hidden text-center">
+                    <div class="card-content p-6 md:p-12 bg-white relative overflow-hidden">
+                        <!-- Dekorasi -->
+                        <div class="absolute -top-10 -left-10 w-24 h-24 md:w-32 md:h-32 bg-yellow-300 rounded-full opacity-50 border-4 border-gray-900"></div>
+                        <div class="absolute -bottom-10 -right-10 w-24 h-24 md:w-32 md:h-32 bg-amber-300 rounded-full opacity-50 border-4 border-gray-900"></div>
+                        
+                        <h3 class="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-2 md:mb-3 relative z-10">Hore! Selesai 🎉</h3>
+                        <p class="text-base sm:text-lg md:text-xl text-gray-700 font-bold mb-8 md:mb-10 relative z-10">Kerja bagus! Ini dia hasil belajarmu hari ini:</p>
+
+                        <div class="flex flex-col sm:flex-row justify-center gap-4 md:gap-6 mb-8 md:mb-10 relative z-10">
+                            <div class="bg-green-100 border-4 border-gray-900 p-4 md:p-6 rounded-2xl w-full sm:w-1/3 shadow-[4px_4px_0px_#111827]">
+                                <p class="text-sm md:text-lg font-black text-green-800 uppercase tracking-wider">Benar</p>
+                                <p id="hasil-benar" class="text-4xl md:text-6xl font-black text-green-600 mt-1 md:mt-2">0</p>
+                            </div>
+                            <div class="bg-red-100 border-4 border-gray-900 p-4 md:p-6 rounded-2xl w-full sm:w-1/3 shadow-[4px_4px_0px_#111827]">
+                                <p class="text-sm md:text-lg font-black text-red-800 uppercase tracking-wider">Salah</p>
+                                <p id="hasil-salah" class="text-4xl md:text-6xl font-black text-red-600 mt-1 md:mt-2">0</p>
+                            </div>
+                            <div class="bg-yellow-300 border-4 border-gray-900 p-4 md:p-6 rounded-2xl w-full sm:w-1/3 shadow-[4px_4px_0px_#111827] transform sm:-translate-y-4">
+                                <p class="text-sm md:text-lg font-black text-gray-900 uppercase tracking-wider">Total Nilai</p>
+                                <p id="hasil-nilai" class="text-5xl md:text-7xl font-black text-gray-900 mt-1 md:mt-2">100</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row justify-center gap-3 md:gap-4 relative z-10">
+                            <button onclick="downloadWord()" class="btn-action bg-blue-400 hover:bg-blue-500 text-gray-900 font-black py-3 md:py-4 px-6 md:px-8 rounded-xl text-base md:text-xl flex items-center justify-center gap-2 md:gap-3">
+                                <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                Download Laporan Word
+                            </button>
+                            <button onclick="navigateTo('home')" class="btn-action bg-gray-200 hover:bg-gray-300 text-gray-900 font-black py-3 md:py-4 px-6 md:px-8 rounded-xl text-base md:text-xl">
+                                Ke Menu Utama
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 w-full border-t-4 border-gray-900 py-6 text-center text-gray-800 font-black text-sm bg-yellow-400/50 backdrop-blur-sm">
+            <p>© 2026 MacthAplikasi - Media Pembelajaran Interaktif.</p>
+            <p>Created By Fudak Winduko</p>
+        </footer>
+    </div>
+
+    <script>
+        // Data Soal Lengkap: Masing-masing Bab 25 Soal
+        const bankSoal = [
+            // ================= BAB 1: Aku dan Teman-Temanku (25 Soal) =================
+            { bab: 1, soal: "Saat berkenalan dengan teman baru, kita menyebutkan...", opsi: ["Makanan kesukaan", "Nama kita", "Alamat rumah"], jawaban: 1 },
+            { bab: 1, soal: "Kepada teman baru, sikap kita sebaiknya...", opsi: ["Memusuhi", "Ramah dan baik", "Acuh tak acuh"], jawaban: 1 },
+            { bab: 1, soal: "Saat bermain bersama teman, kita tidak boleh...", opsi: ["Tertawa", "Berbagi mainan", "Curang"], jawaban: 2 },
+            { bab: 1, soal: "Sikap ramah saat berkenalan adalah dengan wajah yang...", opsi: ["Cemberut", "Tersenyum", "Marah"], jawaban: 1 },
+            { bab: 1, soal: "Nama panggilan berguna agar teman lebih...", opsi: ["Sulit mengingat", "Mudah memanggil", "Lupa"], jawaban: 1 },
+            { bab: 1, soal: "Mempunyai banyak teman membuat hati terasa...", opsi: ["Sedih", "Bosan", "Gembira"], jawaban: 2 },
+            { bab: 1, soal: "Teman yang sedang sakit sebaiknya kita...", opsi: ["Tinggalkan", "Jenguk", "Ejek"], jawaban: 1 },
+            { bab: 1, soal: "Jika teman meminjam pensil, sebaiknya kita...", opsi: ["Pinjamkan", "Sembunyikan", "Marah"], jawaban: 0 },
+            { bab: 1, soal: "Ketika teman terjatuh saat bermain, kita harus...", opsi: ["Menertawakan", "Menolong", "Membiarkan"], jawaban: 1 },
+            { bab: 1, soal: "Mainan yang digunakan bersama harus dijaga agar tidak...", opsi: ["Rusak", "Banyak", "Bagus"], jawaban: 0 },
+            { bab: 1, soal: "Sebelum meminjam barang teman, kita harus bilang...", opsi: ["Maaf", "Tolong", "Permisi"], jawaban: 2 },
+            { bab: 1, soal: "Jika berbuat salah pada teman, kita harus mengucapkan...", opsi: ["Terima kasih", "Maaf", "Tolong"], jawaban: 1 },
+            { bab: 1, soal: "Kata yang diucapkan saat butuh bantuan adalah...", opsi: ["Maaf", "Tolong", "Terima kasih"], jawaban: 1 },
+            { bab: 1, soal: "Kata yang diucapkan saat diberi hadiah adalah...", opsi: ["Terima kasih", "Maaf", "Tolong"], jawaban: 0 },
+            { bab: 1, soal: "Saat bermain petak umpet, kita tidak boleh...", opsi: ["Gembira", "Curang mengintip", "Lari"], jawaban: 1 },
+            { bab: 1, soal: "Mainan di sekolah adalah milik...", opsi: ["Satu orang", "Sendiri", "Bersama"], jawaban: 2 },
+            { bab: 1, soal: "Teman baru belum tahu nama kita, jadi kita harus...", opsi: ["Berkenalan", "Bersembunyi", "Diam saja"], jawaban: 0 },
+            { bab: 1, soal: "Kalau menang dalam permainan kita tidak boleh...", opsi: ["Senang", "Sombong", "Tertawa"], jawaban: 1 },
+            { bab: 1, soal: "Kalau kalah dalam permainan kita tidak boleh...", opsi: ["Marah", "Tersenyum", "Bermain lagi"], jawaban: 0 },
+            { bab: 1, soal: "Menjaga kerukunan dengan teman adalah perbuatan...", opsi: ["Jelek", "Buruk", "Baik"], jawaban: 2 },
+            { bab: 1, soal: "Jika bermain balok bersama, menyusunnya harus dengan...", opsi: ["Rebutan", "Kerjasama", "Sendiri"], jawaban: 1 },
+            { bab: 1, soal: "Setelah selesai bermain, mainan sebaiknya...", opsi: ["Dibuang", "Dirapikan", "Dibiarkan"], jawaban: 1 },
+            { bab: 1, soal: "Di kelas, kita belajar bersama dengan...", opsi: ["Hewan", "Teman-teman", "Mainan"], jawaban: 1 },
+            { bab: 1, soal: "Bermain dengan rukun artinya bermain dengan...", opsi: ["Damai", "Berkelahi", "Saling ejek"], jawaban: 0 },
+            { bab: 1, soal: "Membagi kue kepada teman adalah tanda anak yang...", opsi: ["Pelit", "Baik hati", "Nakal"], jawaban: 1 },
+
+            // ================= BAB 2: Aku Patuh Pada Aturan (25 Soal) =================
+            { bab: 2, soal: "Aturan di rumah dibuat oleh...", opsi: ["Anak", "Orang tua", "Tetangga"], jawaban: 1 },
+            { bab: 2, soal: "Sebelum berangkat ke sekolah, aku harus... kepada orang tua.", opsi: ["Meminta uang", "Berpamitan", "Menangis"], jawaban: 1 },
+            { bab: 2, soal: "Bangun tidur ku terus mandi, tidak lupa...", opsi: ["Menonton TV", "Menggosok gigi", "Bermain"], jawaban: 1 },
+            { bab: 2, soal: "Mainan yang selesai digunakan sebaiknya...", opsi: ["Dibiarkan", "Dibuang", "Dirapikan kembali"], jawaban: 2 },
+            { bab: 2, soal: "Agar rumah bersih, membuang sampah sebaiknya di...", opsi: ["Tempat sampah", "Sungai", "Halaman"], jawaban: 0 },
+            { bab: 2, soal: "Aturan di rumah dibuat agar kita hidup dengan...", opsi: ["Sedih", "Teratur dan nyaman", "Berantakan"], jawaban: 1 },
+            { bab: 2, soal: "Menjaga kebersihan rumah adalah tugas...", opsi: ["Ibu saja", "Ayah saja", "Semua anggota keluarga"], jawaban: 2 },
+            { bab: 2, soal: "Sebelum makan kita harus mencuci...", opsi: ["Kaki", "Tangan", "Muka"], jawaban: 1 },
+            { bab: 2, soal: "Cara berpamitan yang baik adalah dengan...", opsi: ["Mencium punggung tangan", "Melambaikan kaki", "Berteriak"], jawaban: 0 },
+            { bab: 2, soal: "Membantu ibu menyapu halaman adalah contoh...", opsi: ["Melanggar aturan", "Anak rajin", "Anak malas"], jawaban: 1 },
+            { bab: 2, soal: "Menonton TV sebaiknya tidak dari jarak yang...", opsi: ["Jauh", "Sangat dekat", "Sedang"], jawaban: 1 },
+            { bab: 2, soal: "Tidur terlalu larut malam membuat kita bangun...", opsi: ["Pagi", "Kesiangan", "Segar"], jawaban: 1 },
+            { bab: 2, soal: "Baju yang kotor harus ditaruh di...", opsi: ["Kasur", "Lemari", "Keranjang cucian"], jawaban: 2 },
+            { bab: 2, soal: "Sepatu yang sudah dipakai dilepas dan ditaruh di...", opsi: ["Rak sepatu", "Meja makan", "Ruang tamu"], jawaban: 0 },
+            { bab: 2, soal: "Setelah bangun tidur, kita harus merapikan...", opsi: ["Mainan", "Tempat tidur", "Buku"], jawaban: 1 },
+            { bab: 2, soal: "Mengerjakan PR adalah tugas dari...", opsi: ["Guru", "Orang tua", "Tetangga"], jawaban: 0 },
+            { bab: 2, soal: "Anak yang mematuhi aturan akan disayang...", opsi: ["Orang tua", "Pencuri", "Tidak ada"], jawaban: 0 },
+            { bab: 2, soal: "Makan sambil berbicara bisa membuat kita...", opsi: ["Kenyang", "Tersedak", "Senang"], jawaban: 1 },
+            { bab: 2, soal: "Jika rumah sangat kotor, kita akan merasa...", opsi: ["Nyaman", "Sangat senang", "Tidak nyaman"], jawaban: 2 },
+            { bab: 2, soal: "Saat makan bersama keluarga, kita harus duduk dengan...", opsi: ["Sopan", "Berdiri", "Lari-lari"], jawaban: 0 },
+            { bab: 2, soal: "Tugas anak di rumah adalah...", opsi: ["Bekerja cari uang", "Belajar dan patuh ortu", "Hanya bermain"], jawaban: 1 },
+            { bab: 2, soal: "Adik sedang tidur siang. Sikap kita sebaiknya...", opsi: ["Menyetel TV keras", "Bermain dengan tenang", "Berteriak"], jawaban: 1 },
+            { bab: 2, soal: "Membawa piring kotor ke dapur setelah makan adalah sikap...", opsi: ["Buruk", "Baik", "Pemalas"], jawaban: 1 },
+            { bab: 2, soal: "Mandi dilakukan sebanyak ... kali sehari.", opsi: ["Satu", "Dua", "Empat"], jawaban: 1 },
+            { bab: 2, soal: "Aturan harus ditaati agar tidak terjadi...", opsi: ["Kekacauan", "Kedamaian", "Kesenangan"], jawaban: 0 }
+        ];
+
+        // Variabel Status
+        let selectedBabId = null;
+        let selectedBabJudul = "";
+        let soalAktif = [];
+        let userData = {};
+        let userAnswers = [];
+        let currentSoalIndex = 0; // Mode Slide Index
+
+        // FUNGSI NAVIGASI
+        function navigateTo(section) {
+            document.getElementById('section-home').classList.add('hidden');
+            document.getElementById('main-container').classList.add('hidden');
+            document.getElementById('section-materi').classList.add('hidden');
+            document.getElementById('section-kuis-pilih-bab').classList.add('hidden');
+            document.getElementById('section-kuis-form').classList.add('hidden');
+            document.getElementById('section-kuis-active').classList.add('hidden');
+            document.getElementById('section-kuis-hasil').classList.add('hidden');
+
+            if(section === 'home') {
+                document.getElementById('section-home').classList.remove('hidden');
+            } else {
+                document.getElementById('main-container').classList.remove('hidden');
+                document.getElementById(`section-${section}`).classList.remove('hidden');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function konfirmasiKembaliKuis() {
+            if(confirm("Yakin ingin keluar? Jawabanmu saat ini akan hilang lho.")) {
+                navigateTo('home');
+            }
+        }
+
+        // Fungsi Global Navigasi Header
+        function navigasiGlobal(tujuan) {
+            const kuisSedangBerjalan = !document.getElementById('section-kuis-active').classList.contains('hidden');
+            
+            if (kuisSedangBerjalan) {
+                if(confirm("Yakin ingin pindah menu? Jawaban kuis yang sedang kamu kerjakan akan hilang lho.")) {
+                    navigateTo(tujuan);
+                }
+            } else {
+                navigateTo(tujuan);
+            }
+        }
+
+        // Fungsi Pilih Bab
+        function pilihBab(idBab, judulBab) {
+            selectedBabId = idBab;
+            selectedBabJudul = judulBab;
+            document.getElementById('judul-bab-terpilih').innerText = `Bab ${idBab}: ${judulBab}`;
+            navigateTo('kuis-form');
+        }
+
+        // Shuffle Array (Fisher-Yates)
+        function shuffle(array) {
+            let currentIndex = array.length,  randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        // Memulai Kuis
+        function mulaiKuis() {
+            const nama = document.getElementById('input-nama').value.trim();
+            const sekolah = document.getElementById('input-sekolah').value.trim();
+            const kelas = document.getElementById('input-kelas').value.trim();
+            const jumlahSoal = parseInt(document.getElementById('input-jumlah-soal').value);
+
+            if(!nama || !sekolah || !kelas) {
+                alert("Halo! Tolong isi Nama, Asal Sekolah, dan Kelas dulu ya! 😊");
+                return;
+            }
+
+            userData = { nama, sekolah, kelas, jumlahSoal, babJudul: `Bab ${selectedBabId}: ${selectedBabJudul}` };
+            
+            let filterSoalBab = bankSoal.filter(s => s.bab === selectedBabId);
+            let shuffledBank = shuffle([...filterSoalBab]);
+            
+            soalAktif = shuffledBank.slice(0, jumlahSoal);
+            userAnswers = new Array(jumlahSoal).fill(null);
+            currentSoalIndex = 0; // Reset Index Mode Slide
+
+            document.getElementById('display-nama').innerText = nama;
+            document.getElementById('display-bab').innerText = `Bab ${selectedBabId}`;
+
+            navigateTo('kuis-active');
+            renderSoalSlide(currentSoalIndex);
+        }
+
+        // FUNGSI RENDER SOAL (MODE SLIDE)
+        function renderSoalSlide(index) {
+            const container = document.getElementById('quiz-slide-container');
+            const soalItem = soalAktif[index];
+            
+            // Update Nomor Soal
+            document.getElementById('current-question-number').innerText = `Soal ${index + 1} / ${soalAktif.length}`;
+
+            // Bangun HTML Pilihan Ganda
+            let htmlOpsi = '';
+            soalItem.opsi.forEach((opsi, opsiIndex) => {
+                const alphabet = String.fromCharCode(97 + opsiIndex); // a, b, c
+                const isChecked = userAnswers[index] === opsiIndex;
+                const checkedClass = isChecked ? 'bg-yellow-100 border-yellow-500' : 'bg-white border-gray-300';
+                
+                htmlOpsi += `
+                    <label class="flex items-center p-3 md:p-4 border-4 rounded-xl hover:bg-yellow-50 hover:border-yellow-400 cursor-pointer transition-all mt-2 md:mt-3 font-bold text-gray-800 ${checkedClass}">
+                        <input type="radio" name="soal_${index}" value="${opsiIndex}" ${isChecked ? 'checked' : ''} onchange="simpanJawaban(${index}, ${opsiIndex}); renderSoalSlide(${index});">
+                        <span class="text-base md:text-xl ml-2 leading-tight">${alphabet}. ${opsi}</span>
+                    </label>
+                `;
+            });
+
+            container.innerHTML = `
+                <div class="animation-fadeIn">
+                    <p class="text-xl sm:text-2xl md:text-3xl font-black text-gray-900 mb-4 md:mb-6 leading-snug">${index + 1}. ${soalItem.soal}</p>
+                    <div class="flex flex-col gap-2">
+                        ${htmlOpsi}
+                    </div>
+                </div>
+            `;
+
+            // Atur Tombol Navigasi
+            document.getElementById('btn-prev').style.display = index === 0 ? 'none' : 'block';
+            
+            if (index === soalAktif.length - 1) {
+                document.getElementById('btn-next').style.display = 'none';
+                document.getElementById('btn-submit').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next').style.display = 'block';
+                document.getElementById('btn-submit').classList.add('hidden');
+            }
+        }
+
+        // Fungsi Simpan Jawaban
+        function simpanJawaban(indexSoal, indexOpsi) {
+            userAnswers[indexSoal] = indexOpsi;
+        }
+
+        // Navigasi Slider
+        function prevSoal() {
+            if (currentSoalIndex > 0) {
+                currentSoalIndex--;
+                renderSoalSlide(currentSoalIndex);
+            }
+        }
+
+        function nextSoal() {
+            if (currentSoalIndex < soalAktif.length - 1) {
+                currentSoalIndex++;
+                renderSoalSlide(currentSoalIndex);
+            }
+        }
+
+        // Selesai Kuis
+        function selesaiKuis() {
+            // Cek apakah ada yang belum dijawab
+            let belumDijawab = userAnswers.filter(ans => ans === null).length;
+            if (belumDijawab > 0) {
+                if(!confirm(`Masih ada ${belumDijawab} soal yang belum dijawab lho. Yakin mau dikumpulkan sekarang? 🤔`)) {
+                    return;
+                }
+            }
+
+            let benar = 0;
+            let salah = 0;
+
+            soalAktif.forEach((soalItem, index) => {
+                if (userAnswers[index] === soalItem.jawaban) {
+                    benar++;
+                } else {
+                    salah++;
+                }
+            });
+
+            // Hitung Nilai
+            let nilai = 0;
+            if (userData.jumlahSoal === 15) {
+                nilai = (benar * 20) / 3;
+            } else if (userData.jumlahSoal === 20) {
+                nilai = benar * 5;
+            } else if (userData.jumlahSoal === 25) {
+                nilai = benar * 4;
+            }
+
+            let nilaiAkhir = Math.round(nilai * 100) / 100;
+
+            userData.benar = benar;
+            userData.salah = salah;
+            userData.nilai = nilaiAkhir;
+
+            document.getElementById('hasil-benar').innerText = benar;
+            document.getElementById('hasil-salah').innerText = salah;
+            document.getElementById('hasil-nilai').innerText = nilaiAkhir;
+
+            navigateTo('kuis-hasil');
+        }
+
+        // Download Word Feature
+        function downloadWord() {
+            let tableSoalHTML = `
+                <table style="width:100%; border-collapse: collapse; margin-top:20px;" border="1">
+                    <thead>
+                        <tr style="background-color: #FBBF24; color: #111827;">
+                            <th style="padding: 10px; text-align: center; width: 5%;">No</th>
+                            <th style="padding: 10px; text-align: left;">Pertanyaan</th>
+                            <th style="padding: 10px; text-align: left; width: 25%;">Kunci Jawaban</th>
+                            <th style="padding: 10px; text-align: center; width: 15%;">Hasilmu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            soalAktif.forEach((soalItem, index) => {
+                let status = (userAnswers[index] === soalItem.jawaban) 
+                    ? '<span style="color: green; font-weight: bold;">BENAR</span>' 
+                    : '<span style="color: red; font-weight: bold;">SALAH</span>';
+                
+                let kunciJawabanText = soalItem.opsi[soalItem.jawaban];
+
+                tableSoalHTML += `
+                    <tr>
+                        <td style="padding: 8px; text-align: center;">${index + 1}</td>
+                        <td style="padding: 8px;">${soalItem.soal}</td>
+                        <td style="padding: 8px;">${kunciJawabanText}</td>
+                        <td style="padding: 8px; text-align: center;">${status}</td>
+                    </tr>
+                `;
+            });
+            tableSoalHTML += `</tbody></table>`;
+
+            let documentHTML = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>Hasil Evaluasi Belajar</title>
+                    <style>
+                        body { font-family: 'Arial', sans-serif; color: #111827; }
+                        h1, h2, h3 { text-align: center; color: #111827; margin: 5px 0;}
+                        .info-table { border: none; margin-bottom: 20px; font-size: 14pt; }
+                        .info-table td { padding: 4px 8px; }
+                        .score-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; text-align: center; }
+                        .score-table th, .score-table td { border: 2px solid #111827; padding: 10px; font-size: 16pt; }
+                        .score-table th { background-color: #FEF08A; color: #111827; }
+                    </style>
+                </head>
+                <body>
+                    <h1>LEMBAR HASIL BELAJAR PANCASILA</h1>
+                    <h2>SD/MI Kelas I - Semester 1</h2>
+                    <h3 style="color: #D97706; font-size: 16pt;">Materi: ${userData.babJudul}</h3>
+                    <hr style="margin-bottom: 20px; border: 2px solid #111827;">
+
+                    <table class="info-table">
+                        <tr><td><b>Nama Lengkap</b></td><td>: ${userData.nama}</td></tr>
+                        <tr><td><b>Asal Sekolah</b></td><td>: ${userData.sekolah}</td></tr>
+                        <tr><td><b>Kelas</b></td><td>: ${userData.kelas}</td></tr>
+                    </table>
+
+                    <table class="score-table">
+                        <tr>
+                            <th>Jumlah Soal</th>
+                            <th>Jawaban Benar</th>
+                            <th>Jawaban Salah</th>
+                            <th>NILAI AKHIR</th>
+                        </tr>
+                        <tr>
+                            <td><b>${userData.jumlahSoal}</b></td>
+                            <td style="color: green;"><b>${userData.benar}</b></td>
+                            <td style="color: red;"><b>${userData.salah}</b></td>
+                            <td style="font-size: 24pt; font-weight: bold; color: #B9770E;">${userData.nilai}</td>
+                        </tr>
+                    </table>
+
+                    <h3>Rincian Jawaban (Untuk Belajar)</h3>
+                    ${tableSoalHTML}
+                    
+                    <p style="text-align: center; margin-top: 40px; color: #4B5563; font-style: italic;">
+                        Terus semangat belajar untuk menggapai cita-cita!
+                    </p>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', documentHTML], {
+                type: 'application/msword'
+            });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Hasil_Kuis_${userData.babJudul.replace(/\s+/g, '_')}_${userData.nama.replace(/\s+/g, '_')}.doc`;
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
